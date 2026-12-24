@@ -55,6 +55,13 @@ There are no settings.
 
 The plugin runs entirely inside Obsidian and makes no network requests.
 
+**Direct filesystem access.** The plugin uses the Node.js `fs` module instead of the Obsidian vault API, and Obsidian flags this. It cannot be avoided: the fix is a change to how `fs` resolves paths, and the vault API does not list the links that Obsidian skipped. The `fs` calls it makes are limited to:
+
+- `realpath`, to resolve a link to its target path
+- `readdir` on folders inside the vault, to find links
+- `stat` on a link, to check that its target is reachable
+- `rename` on the link itself, away and immediately back
+
 To find skipped links it lists the folders in your vault and checks which entries are links. It does not read note contents, and it does not read or modify anything inside the link targets. It stores nothing.
 
 ## Install (manual)
