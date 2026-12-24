@@ -1,0 +1,10 @@
+{
+	"id": "cryptomator-symlink-fix",
+	"name": "Cryptomator Symlink Fix",
+	"version": "1.0.0",
+	"minAppVersion": "1.0.0",
+	"description": "Show folders linked from a Cryptomator mount on Windows, which otherwise stay hidden in the file explorer.",
+	"author": "wogong",
+	"authorUrl": "https://github.com/wogong",
+	"isDesktopOnly": true
+}
